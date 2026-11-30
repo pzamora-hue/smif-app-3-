@@ -1,0 +1,22 @@
+# Blueprint de Render: solo el servicio web. La base de datos está en Supabase.
+services:
+  - type: web
+    name: smif-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false        # se pide al crear el servicio: cadena "Session pooler" de Supabase
+      - key: DB_SSL
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_KEY
+        sync: false        # se pide al crear el servicio (clave de secretaría)
+      - key: SEED_DEMO
+        value: "false"

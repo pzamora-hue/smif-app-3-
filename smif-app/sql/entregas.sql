@@ -1,0 +1,5 @@
+ALTER TABLE tareas_hechas ADD COLUMN IF NOT EXISTS archivo_nombre VARCHAR(200);
+ALTER TABLE tareas_hechas ADD COLUMN IF NOT EXISTS archivo_tamano INTEGER;
+ALTER TABLE tareas_hechas ADD COLUMN IF NOT EXISTS archivo BYTEA;
+ALTER TABLE tareas_hechas ADD COLUMN IF NOT EXISTS nota NUMERIC(4,2) CHECK (nota >= 0 AND nota <= 20);
+ALTER TABLE tareas_hechas ADD COLUMN IF NOT EXISTS calificada_en TIMESTAMP;
